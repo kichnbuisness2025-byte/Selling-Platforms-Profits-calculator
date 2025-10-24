@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Platforms Profits calculator</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light-mode">
+
+<button id="modeToggleTop" class="mode-toggle-top">🌙</button>
+
+<header>
+  <h1>💰 Online Platforms Profits calculator</h1>
+  <p>Compare profits across platforms and maximize your online sales</p>
+</header>
+
+<main>
+  <!-- Calculator Section -->
+  <section class="calculator">
+    <h2>Step-by-Step Calculator</h2>
+    <div class="form-group">
+      <label>Platform</label>
+      <select id="platform">
+        <option value="meesho">Meesho</option>
+        <option value="amazon">Amazon</option>
+        <option value="flipkart">Flipkart</option>
+        <option value="snapdeal">Snapdeal</option>
+        <option value="shopclues">ShopClues</option>
+        <option value="paytmmall">Paytm Mall</option>
+        <option value="nykaa">Nykaa</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Buying Price (₹)</label>
+      <input type="number" id="buying" placeholder="Enter buying price">
+    </div>
+    <div class="form-group">
+      <label>Selling Price (₹)</label>
+      <input type="number" id="selling" placeholder="Enter selling price">
+    </div>
+    <div class="form-group">
+      <label>Shipping Fee (₹)</label>
+      <input type="number" id="shipping" readonly>
+    </div>
+    <div class="form-group">
+      <label>GST on Shipping (%)</label>
+      <input type="number" id="gstPercent" value="18">
+    </div>
+    <button id="calcBtn">Calculate</button>
+
+    <h3>📋 Recent Calculations</h3>
+    <table id="historyTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Platform</th>
+          <th>Buying</th>
+          <th>Selling</th>
+          <th>Shipping</th>
+          <th>GST</th>
+          <th>Total Fees</th>
+          <th>Net Profit</th>
+          <th>Profit Margin</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Compare Section -->
+  <section class="compare">
+    <h2>Compare Platforms</h2>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Buying Price</th>
+          <th>Selling Price</th>
+        </tr>
+      </thead>
+      <tbody id="compareInputs">
+        <tr>
+          <td>Meesho</td>
+          <td><input class="compare-buying" data-platform="meesho"></td>
+          <td><input class="compare-selling" data-platform="meesho"></td>
+        </tr>
+        <tr>
+          <td>Amazon</td>
+          <td><input class="compare-buying" data-platform="amazon"></td>
+          <td><input class="compare-selling" data-platform="amazon"></td>
+        </tr>
+        <tr>
+          <td>Flipkart</td>
+          <td><input class="compare-buying" data-platform="flipkart"></td>
+          <td><input class="compare-selling" data-platform="flipkart"></td>
+        </tr>
+        <tr>
+          <td>Snapdeal</td>
+          <td><input class="compare-buying" data-platform="snapdeal"></td>
+          <td><input class="compare-selling" data-platform="snapdeal"></td>
+        </tr>
+        <tr>
+          <td>ShopClues</td>
+          <td><input class="compare-buying" data-platform="shopclues"></td>
+          <td><input class="compare-selling" data-platform="shopclues"></td>
+        </tr>
+        <tr>
+          <td>Paytm Mall</td>
+          <td><input class="compare-buying" data-platform="paytmmall"></td>
+          <td><input class="compare-selling" data-platform="paytmmall"></td>
+        </tr>
+        <tr>
+          <td>Nykaa</td>
+          <td><input class="compare-buying" data-platform="nykaa"></td>
+          <td><input class="compare-selling" data-platform="nykaa"></td>
+        </tr>
+      </tbody>
+    </table>
+    <button id="compareBtn">Compare Platforms</button>
+    <button id="downloadCSV">Download CSV</button>
+
+    <h3>Comparison Results</h3>
+    <table id="compareTable">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Selling Price</th>
+          <th>Shipping</th>
+          <th>GST</th>
+          <th>Total Fees</th>
+          <th>Net Profit</th>
+          <th>Profit Margin</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <canvas id="profitChart"></canvas>
+  </section>
+</main>
+
+<div class="table-responsive">
+  <table id="historyTable">
+    <!-- your table content -->
+  </table>
+</div>
+
+<div class="table-responsive">
+  <table id="compareTable">
+    <!-- your table content -->
+  </table>
+</div>
+ 
+<!-- Contact Us Section -->
+<section class="contact-us">
+  <h2>Contact Us</h2>
+  <p>If you have any questions, suggestions, or feedback, feel free to reach out to us at:</p>
+  <p>Email: <a href="mailto:suggestionviaweb@gmail.com">suggestionviaweb@gmail.com</a></p>
+  <p>We,ll get back to you as soon as possible!</p>
+</section>
+
+
+<footer>
+  <p>© 2025 Online Selling Profit Toolkit</p>
+</footer>
+
+<script src="zcript.js"></script>
+</body>
+</html>
